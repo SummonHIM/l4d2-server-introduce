@@ -15,7 +15,7 @@
   <div class="relative min-h-screen w-full flex flex-col justify-center">
     <div class="flex-1 flex flex-col justify-center px-6 py-12 text-center">
       <div
-        class="w-full max-w-3xl mx-auto md:rounded-2xl md:border md:border-white/10 md:bg-black/50 md:px-12 md:py-14 md:backdrop-blur-md md:shadow-2xl"
+        class="w-full max-w-3xl mx-auto @container md:rounded-2xl md:border md:border-white/10 md:bg-black/50 md:px-12 md:py-14 md:backdrop-blur-md md:shadow-2xl"
       >
         <div class="relative inline-block">
           <img
@@ -34,7 +34,7 @@
           由 {{ srcdsEnv.provider }} 提供
         </p>
         <h1
-          class="font-display mt-2 text-6xl md:text-8xl tracking-wider text-transparent bg-clip-text bg-gradient-to-b from-white via-bone to-blood/80 drop-shadow-[0_3px_8px_rgba(0,0,0,0.85)]"
+          class="font-display mt-2 text-[12.4cqi] leading-none whitespace-nowrap tracking-wider text-transparent bg-clip-text bg-gradient-to-b from-white via-bone to-blood/80 drop-shadow-[0_3px_8px_rgba(0,0,0,0.85)]"
         >
           LEFT 4 DEAD 2
         </h1>
