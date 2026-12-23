@@ -81,8 +81,6 @@
         <p class="mt-4 text-sm text-bone/60">
           用户名和密码就是你的
           <span class="text-bone">SummonAuth</span> 账号密码（占位符处填自己的）。
-          普通账号只能看到并上传 <code>.vpk</code> 文件；要管理全部文件需由管理员加入
-          <code>l4d2_admin</code> 组。
         </p>
 
         <div class="mt-6 flex flex-wrap items-center gap-3">
@@ -182,7 +180,7 @@ const sftpCommand = computed(() => `sftp -P ${sftpPort} ${sftpUser}@${sftpHost}`
 
 const sftpCommands = [
   { cmd: 'put 地图.vpk', desc: '上传本地文件到服务器 addons 目录' },
-  { cmd: 'ls', desc: '查看服务器上的文件（普通账号只能看到 .vpk）' },
+  { cmd: 'ls', desc: '查看服务器上的文件' },
   { cmd: 'get 地图.vpk', desc: '把服务器上的文件下载到本地' },
   { cmd: 'cd 目录名', desc: '切换服务器上的目录（/ 就是 addons）' },
   { cmd: 'bye', desc: '退出 sftp 会话' },
