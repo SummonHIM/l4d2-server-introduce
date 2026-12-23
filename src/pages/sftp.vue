@@ -100,7 +100,7 @@
 
       <section class="mb-6 rounded-lg border border-white/10 bg-black/40 p-6">
         <h2 class="text-xl font-semibold text-bone mb-4">
-          <span class="text-blood mr-2">第三步</span>终端传图
+          <span class="text-blood mr-2">高级</span>终端传图
         </h2>
 
         <p class="text-sm text-bone/70 mb-3">
