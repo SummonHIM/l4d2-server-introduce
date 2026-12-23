@@ -78,10 +78,7 @@
           </div>
         </div>
 
-        <p class="mt-4 text-sm text-bone/60">
-          用户名和密码就是你的
-          <span class="text-bone">SummonAuth</span> 账号密码（占位符处填自己的）。
-        </p>
+        <p class="mt-4 text-sm text-bone/60">用户名和密码填你自己的即可。</p>
 
         <div class="mt-6 flex flex-wrap items-center gap-3">
           <Button as-child raised size="large" v-slot="slotProps">
@@ -125,7 +122,7 @@
         </div>
 
         <ol class="mt-4 list-decimal list-inside space-y-2 text-bone/80">
-          <li>输入上面的命令，按提示输入你的 SummonAuth 密码（输入时不会显示字符）。</li>
+          <li>输入上面的命令，按提示输入你的密码（输入时不会显示字符）。</li>
           <li>登录成功后进入 <code>sftp&gt;</code> 提示符，用下面的命令传文件：</li>
         </ol>
 
@@ -170,8 +167,8 @@ const toast = useToast()
 // 连接地址直接用当前网页的 http host；端口优先读 env，没配就回退 13514
 const sftpHost = window.location.hostname || 'localhost'
 const sftpPort = String(import.meta.env.VITE_SFTP_PORT || '13514')
-const sftpUser = '<SummonAuth用户名>'
-const sftpPassword = '<SummonAuth密码>'
+const sftpUser = '你的用户名'
+const sftpPassword = '你的密码'
 
 // 深链接只带 host:port，用户名密码由客户端自己弹框输入
 const deepLink = computed(() => `sftp://${sftpHost}:${sftpPort}`)
