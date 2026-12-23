@@ -46,8 +46,8 @@
         </ul>
 
         <p class="mt-4 text-sm text-bone/60">
-          也可以用系统自带的命令行：
-          <code class="select-all">sftp -P {{ sftpPort }} {{ sftpUser }}@{{ sftpHost }}</code>
+          不想装客户端也可以用系统自带的终端，见下面的
+          <span class="text-bone">终端传图</span>。
         </p>
       </section>
 
@@ -96,25 +96,56 @@
             >需要本机已安装并关联 SFTP 客户端（如 WinSCP / FileZilla）</span
           >
         </div>
+      </section>
 
-        <div class="mt-4 rounded-md border border-black/60 bg-[#101010] shadow-inner font-mono">
+      <section class="mb-6 rounded-lg border border-white/10 bg-black/40 p-6">
+        <h2 class="text-xl font-semibold text-bone mb-4">
+          <span class="text-blood mr-2">第三步</span>终端传图
+        </h2>
+
+        <p class="text-sm text-bone/70 mb-3">
+          打开终端（Windows 用 PowerShell / cmd，macOS 用「终端」），先 cd 到地图文件所在目录，然后登录：
+        </p>
+
+        <div class="rounded-md border border-black/60 bg-[#101010] shadow-inner font-mono">
           <div class="flex items-center gap-1.5 border-b border-black/60 bg-[#161616] px-3 py-2">
             <span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span>
             <span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span>
             <span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span>
-            <span class="ml-2 text-xs text-bone/50">~ sftp</span>
+            <span class="ml-2 text-xs text-bone/50">~ terminal</span>
           </div>
           <div class="flex items-center justify-between gap-2 px-3 py-3">
-            <code class="!bg-transparent text-blood break-all">{{ deepLink }}</code>
+            <code class="!bg-transparent text-blood break-all">{{ sftpCommand }}</code>
             <Button
               icon="pi pi-copy"
               severity="secondary"
               variant="text"
-              aria-label="复制连接链接"
-              @click="copy(deepLink, toast)"
+              aria-label="复制 sftp 登录命令"
+              @click="copy(sftpCommand, toast)"
             />
           </div>
         </div>
+
+        <ol class="mt-4 list-decimal list-inside space-y-2 text-bone/80">
+          <li>输入上面的命令，按提示输入你的 SummonAuth 密码（输入时不会显示字符）。</li>
+          <li>登录成功后进入 <code>sftp&gt;</code> 提示符，用下面的命令传文件：</li>
+        </ol>
+
+        <div class="mt-3 divide-y divide-white/10 rounded-md border border-white/10 bg-black/40 text-sm">
+          <div
+            v-for="cmd in sftpCommands"
+            :key="cmd.cmd"
+            class="flex flex-col gap-1 px-4 py-2 sm:flex-row sm:items-center sm:gap-4"
+          >
+            <code class="w-fit shrink-0 select-all">{{ cmd.cmd }}</code>
+            <span class="text-bone/60">{{ cmd.desc }}</span>
+          </div>
+        </div>
+
+        <p class="mt-3 text-sm text-bone/60">
+          例：上传地图 <code>c1m1_hotel.vpk</code> → <code>put c1m1_hotel.vpk</code>，
+          看到 100% 后 <code>bye</code> 退出即可。
+        </p>
       </section>
     </div>
 
@@ -145,6 +176,16 @@ const sftpUser = '<SummonAuth用户名>'
 const sftpPassword = '<SummonAuth密码>'
 
 const deepLink = computed(() => `sftp://${sftpUser}:${sftpPassword}@${sftpHost}:${sftpPort}`)
+
+const sftpCommand = computed(() => `sftp -P ${sftpPort} ${sftpUser}@${sftpHost}`)
+
+const sftpCommands = [
+  { cmd: 'put 地图.vpk', desc: '上传本地文件到服务器 addons 目录' },
+  { cmd: 'ls', desc: '查看服务器上的文件（普通账号只能看到 .vpk）' },
+  { cmd: 'get 地图.vpk', desc: '把服务器上的文件下载到本地' },
+  { cmd: 'cd 目录名', desc: '切换服务器上的目录（/ 就是 addons）' },
+  { cmd: 'bye', desc: '退出 sftp 会话' },
+]
 
 const clients = [
   {
