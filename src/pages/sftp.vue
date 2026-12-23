@@ -84,14 +84,8 @@
           普通账号只能看到并上传 <code>.vpk</code> 文件；要管理全部文件需由管理员加入
           <code>l4d2_admin</code> 组。
         </p>
-      </section>
 
-      <section class="mb-6 rounded-lg border border-white/10 bg-black/40 p-6">
-        <h2 class="text-xl font-semibold text-bone mb-4">
-          <span class="text-blood mr-2">第三步</span>一键连接
-        </h2>
-
-        <div class="flex flex-wrap items-center gap-3">
+        <div class="mt-6 flex flex-wrap items-center gap-3">
           <Button as-child raised size="large" v-slot="slotProps">
             <a :href="deepLink" :class="slotProps.class" @click="onDeepLinkClick">
               <i class="pi pi-link"></i>
