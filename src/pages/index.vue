@@ -63,6 +63,11 @@
             >手动连接</router-link
           >
 
+          <span>&nbsp;|&nbsp;</span>
+          <router-link class="underline hover:text-blood transition-colors" to="/sftp"
+            >自助传图</router-link
+          >
+
           <template v-if="!inTauri">
             <span>&nbsp;|&nbsp;</span>
             <a
