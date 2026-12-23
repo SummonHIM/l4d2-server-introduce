@@ -20,6 +20,7 @@
 | `VITE_SRCDS_SERVER_NAME` | 服务器名称 |
 | `VITE_SRCDS_SERVER_ADDRESS` | 服务器地址（域名或 IP） |
 | `VITE_SRCDS_SERVER_PORT` | 服务器端口 |
+| `VITE_SFTP_PORT` | 自助传图页面的 SFTP 端口（默认回退 13514） |
 
 复制 `.env.example` 为 `.env` 并填写本地构建值。
 

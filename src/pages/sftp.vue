@@ -169,9 +169,9 @@ defineOptions({
 
 const toast = useToast()
 
-// 连接地址直接用当前网页的 http host；端口是 SFTPGo 的映射端口
+// 连接地址直接用当前网页的 http host；端口优先读 env，没配就回退 13514
 const sftpHost = window.location.hostname || 'localhost'
-const sftpPort = '13514'
+const sftpPort = String(import.meta.env.VITE_SFTP_PORT || '13514')
 const sftpUser = '<SummonAuth用户名>'
 const sftpPassword = '<SummonAuth密码>'
 
