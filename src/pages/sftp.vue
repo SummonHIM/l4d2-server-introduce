@@ -175,7 +175,8 @@ const sftpPort = '13514'
 const sftpUser = '<SummonAuth用户名>'
 const sftpPassword = '<SummonAuth密码>'
 
-const deepLink = computed(() => `sftp://${sftpUser}:${sftpPassword}@${sftpHost}:${sftpPort}`)
+// 深链接只带 host:port，用户名密码由客户端自己弹框输入
+const deepLink = computed(() => `sftp://${sftpHost}:${sftpPort}`)
 
 const sftpCommand = computed(() => `sftp -P ${sftpPort} ${sftpUser}@${sftpHost}`)
 
